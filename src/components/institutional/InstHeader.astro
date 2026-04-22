@@ -1,0 +1,155 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  siteName: string;
+  logo?: string;
+  navItems: NavItem[];
+  whatsappHref: string;
+  whatsappLabel?: string;
+}
+
+const { siteName, logo, navItems, whatsappHref, whatsappLabel = 'Falar no WhatsApp' } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<header
+  id="inst-header"
+  class="fixed top-0 left-0 right-0 z-50 border-b border-white/0"
+>
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.25rem] lg:px-8">
+    <a
+      href="/"
+      class="inst-focus flex shrink-0 items-center rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-black/5 transition hover:ring-ma-gold/40"
+    >
+      {logo ? (
+        <img src={logo} alt={siteName} class="h-9 w-auto object-contain sm:h-10" width="160" height="48" />
+      ) : (
+        <span class="px-2 text-sm font-bold tracking-tight text-ma-forest sm:text-base">{siteName}</span>
+      )}
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
+      {navItems.map((item) => {
+        const active =
+          item.href === '/'
+            ? pathname === '/'
+            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'inst-nav-link rounded-lg px-3 py-2 text-sm font-medium text-white/95 hover:text-white',
+              active && 'bg-white/10',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden rounded-xl bg-ma-gold px-4 py-2.5 text-sm font-semibold text-ma-forest-dark shadow-sm transition hover:bg-ma-gold-light sm:inline-flex sm:items-center sm:gap-2"
+      >
+        <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i>
+        <span class="max-lg:hidden">{whatsappLabel}</span>
+        <span class="lg:hidden">WhatsApp</span>
+      </a>
+
+      <button
+        type="button"
+        id="inst-menu-btn"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 text-white transition hover:bg-white/10 lg:hidden"
+        aria-expanded="false"
+        aria-controls="inst-mobile-panel"
+        aria-label="Abrir menu"
+      >
+        <i class="fas fa-bars text-lg" id="inst-menu-icon-open" aria-hidden="true"></i>
+        <i class="fas fa-times hidden text-lg" id="inst-menu-icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile panel -->
+  <div
+    id="inst-mobile-panel"
+    class="fixed inset-x-0 top-16 bottom-0 z-40 hidden flex-col border-t border-white/10 bg-ma-forest-dark/98 px-4 py-6 backdrop-blur-md lg:hidden"
+  >
+    <nav class="flex flex-col gap-1" aria-label="Mobile">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-xl px-4 py-3 text-base font-medium text-white/95 hover:bg-white/10"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-ma-gold py-3.5 font-semibold text-ma-forest-dark"
+      >
+        <i class="fab fa-whatsapp text-xl" aria-hidden="true"></i>
+        {whatsappLabel}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var header = document.getElementById('inst-header');
+    var btn = document.getElementById('inst-menu-btn');
+    var panel = document.getElementById('inst-mobile-panel');
+    var iconOpen = document.getElementById('inst-menu-icon-open');
+    var iconClose = document.getElementById('inst-menu-icon-close');
+    if (!header) return;
+
+    function onScroll() {
+      if (window.scrollY > 20) header.classList.add('inst-header--scrolled');
+      else header.classList.remove('inst-header--scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    function closeMenu() {
+      if (!panel || !btn) return;
+      panel.classList.add('hidden');
+      panel.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openMenu() {
+      if (!panel || !btn) return;
+      panel.classList.remove('hidden');
+      panel.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      if (iconOpen) iconOpen.classList.add('hidden');
+      if (iconClose) iconClose.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    btn &&
+      btn.addEventListener('click', function () {
+        if (panel.classList.contains('hidden')) openMenu();
+        else closeMenu();
+      });
+
+    panel &&
+      panel.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+  })();
+</script>

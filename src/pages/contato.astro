@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readData } from '../lib/readData';
+
+const siteConfig = readData('siteConfig.json');
+const contatoData = readData('contato.json') as Record<string, any>;
+const cards = contatoData.cards || {};
+
+const rawPhone = (siteConfig as { phone?: string }).phone || siteConfig.contact?.phone || '';
+const waDigits = String(rawPhone).replace(/\D/g, '');
+const whatsappHref = waDigits ? `https://wa.me/${waDigits.startsWith('55') ? waDigits : `55${waDigits}`}` : '#';
+---
+
+<BaseLayout
+  title={contatoData.seo?.title || 'Contato'}
+  description={contatoData.seo?.description}
+  image={contatoData.seo?.image}
+>
+
+  <section class="page-header">
+    <div class="container-xl px-4">
+      <div class="text-center">
+        <h1 class="mt-0 mb-2 font-[family-name:var(--walker-font-heading)] text-3xl font-bold md:text-4xl">
+          {contatoData.hero?.title || 'Contato'}
+        </h1>
+        {contatoData.hero?.subtitle && (
+          <p class="mb-3 text-lg text-white/90">{contatoData.hero.subtitle}</p>
+        )}
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="/">Início</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contato</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="main-content bg-slate-50 py-14">
+    <div class="container-xl px-4">
+      <div class="grid gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="font-[family-name:var(--walker-font-heading)] text-2xl font-bold text-ma-forest">
+            {cards.napTitle || 'Informações'}
+          </h2>
+          <div class="mt-8 space-y-4">
+            {siteConfig.contact?.phone && (
+              <div class="flex gap-4 rounded-xl bg-white p-5 shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ma-forest/10 text-ma-forest">
+                  <i class="fab fa-whatsapp text-xl"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-bold uppercase text-ma-forest">{cards.phoneLabel}</p>
+                  <a href={whatsappHref} class="text-slate-700 hover:text-ma-gold" target="_blank" rel="noopener noreferrer">{siteConfig.contact.phone}</a>
+                </div>
+              </div>
+            )}
+            {siteConfig.contact?.email && (
+              <div class="flex gap-4 rounded-xl bg-white p-5 shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ma-forest/10 text-ma-forest">
+                  <i class="far fa-envelope text-xl"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-bold uppercase text-ma-forest">{cards.emailLabel}</p>
+                  <a href={`mailto:${siteConfig.contact.email}`} class="text-slate-700 hover:text-ma-gold">{siteConfig.contact.email}</a>
+                </div>
+              </div>
+            )}
+            {siteConfig.contact?.address && (
+              <div class="flex gap-4 rounded-xl bg-white p-5 shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ma-forest/10 text-ma-forest">
+                  <i class="fas fa-map-marker-alt text-xl"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-bold uppercase text-ma-forest">{cards.addressLabel}</p>
+                  <p class="text-slate-700">{siteConfig.contact.address}</p>
+                </div>
+              </div>
+            )}
+            {cards.hoursValue && (
+              <div class="flex gap-4 rounded-xl bg-white p-5 shadow-md">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ma-forest/10 text-ma-forest">
+                  <i class="far fa-clock text-xl"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-bold uppercase text-ma-forest">{cards.hoursLabel}</p>
+                  <p class="text-slate-700">{cards.hoursValue}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-8 shadow-lg">
+          <h2 class="font-[family-name:var(--walker-font-heading)] text-2xl font-bold text-ma-forest">Envie sua mensagem</h2>
+          <p class="mt-2 text-sm text-slate-500">Em produção, conecte este formulário ao seu backend ou serviço de e-mail.</p>
+          <form id="contact-form" class="mt-8 space-y-4" method="post">
+            <div>
+              <label class="mb-1 block text-sm font-medium text-slate-700">Nome completo *</label>
+              <input type="text" name="InputName" required class="w-full rounded-lg border border-slate-200 px-4 py-3 focus:border-ma-gold focus:outline-none focus:ring-2 focus:ring-ma-gold/30" placeholder="Seu nome" />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium text-slate-700">E-mail *</label>
+              <input type="email" name="InputEmail" required class="w-full rounded-lg border border-slate-200 px-4 py-3 focus:border-ma-gold focus:outline-none focus:ring-2 focus:ring-ma-gold/30" placeholder="seu@email.com" />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium text-slate-700">Telefone</label>
+              <input type="text" name="InputPhone" class="w-full rounded-lg border border-slate-200 px-4 py-3 focus:border-ma-gold focus:outline-none focus:ring-2 focus:ring-ma-gold/30" placeholder="(00) 00000-0000" />
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium text-slate-700">Mensagem *</label>
+              <textarea name="InputMessage" rows={5} required class="w-full rounded-lg border border-slate-200 px-4 py-3 focus:border-ma-gold focus:outline-none focus:ring-2 focus:ring-ma-gold/30" placeholder="Como podemos ajudar?"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-lg bg-ma-forest py-3.5 font-semibold text-white transition hover:bg-ma-forest-dark">
+              {cards.formSubmitText || 'Enviar mensagem'}
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        <h2 class="text-center font-[family-name:var(--walker-font-heading)] text-2xl font-bold text-ma-forest">Nossa localização</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-center text-slate-600">{siteConfig.contact?.address}</p>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 shadow-md">
+          <iframe
+            title="Mapa"
+            class="h-[360px] w-full border-0 bg-slate-200"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.contact?.address || 'São Paulo')}&output=embed`}
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

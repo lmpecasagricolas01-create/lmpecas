@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readData } from '../lib/readData';
+import InstHero from '../components/institutional/InstHero.astro';
+import InstAbout from '../components/institutional/InstAbout.astro';
+import InstDifferentials from '../components/institutional/InstDifferentials.astro';
+import InstProducts from '../components/institutional/InstProducts.astro';
+import InstEducational from '../components/institutional/InstEducational.astro';
+import InstTestimonials from '../components/institutional/InstTestimonials.astro';
+import InstContact from '../components/institutional/InstContact.astro';
+
+const siteConfig = readData('siteConfig.json');
+const inst = readData('institutional.json', {}) as Record<string, any>;
+
+const rawPhone = (siteConfig as { phone?: string }).phone || siteConfig.contact?.phone || '';
+const waDigits = String(rawPhone).replace(/\D/g, '');
+const whatsappHref = waDigits ? `https://wa.me/${waDigits.startsWith('55') ? waDigits : `55${waDigits}`}` : '#';
+
+const hero = inst.hero || {};
+const about = inst.about || {};
+const differentials = inst.differentials || { items: [] };
+const products = inst.products || { items: [] };
+const education = inst.education || { blocks: [] };
+const testimonials = inst.testimonials || { items: [] };
+const contactBand = inst.contactBand || {};
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description} bodyClass="inst-home">
+
+  <InstHero
+    headline={hero.headline}
+    subheadline={hero.subheadline}
+    image={hero.image}
+    imageHint={hero.imageHint}
+    primaryCta={hero.primaryCta}
+    secondaryCta={hero.secondaryCta}
+  />
+
+  <InstAbout
+    title={about.title}
+    lead={about.lead}
+    paragraphs={about.paragraphs || []}
+    image={about.image}
+    stats={about.stats || []}
+  />
+
+  <InstDifferentials
+    title={differentials.title}
+    subtitle={differentials.subtitle}
+    items={differentials.items || []}
+  />
+
+  <InstProducts
+    title={products.title}
+    subtitle={products.subtitle}
+    items={products.items || []}
+    limit={4}
+  />
+
+  <InstEducational
+    title={education.title}
+    subtitle={education.subtitle}
+    blocks={education.blocks || []}
+  />
+
+  <InstTestimonials title={testimonials.title} items={testimonials.items || []} />
+
+  <InstContact
+    title={contactBand.title}
+    body={contactBand.body}
+    ctaLabel={contactBand.cta}
+    whatsappHref={whatsappHref}
+    phone={siteConfig.contact?.phone}
+    email={siteConfig.contact?.email}
+    address={siteConfig.contact?.address}
+  />
+
+</BaseLayout>

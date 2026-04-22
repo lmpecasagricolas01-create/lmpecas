@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readData } from '../lib/readData';
+
+const sobreData = readData('sobre.json') as Record<string, any>;
+const siteConfig = readData('siteConfig.json');
+const timeline = sobreData.timeline || [];
+const stats = sobreData.stats || [];
+---
+
+<BaseLayout
+  title={sobreData.seo?.title || 'Sobre'}
+  description={sobreData.seo?.description}
+  image={sobreData.seo?.image}
+>
+
+  <section class="page-header !bg-gradient-to-r !from-ma-forest !to-amber-600 !py-16">
+    <div class="container-xl px-4">
+      <div class="text-center">
+        <h1 class="mt-0 mb-2 font-[family-name:var(--walker-font-heading)] text-3xl font-bold text-white md:text-4xl">
+          {sobreData.hero?.title || 'Nossa história'}
+        </h1>
+        {sobreData.hero?.subtitle && (
+          <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-white/90">{sobreData.hero.subtitle}</p>
+        )}
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="/">Início</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Sobre</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-14">
+    <div class="container-xl px-4">
+      <p class="mx-auto max-w-3xl text-center text-lg leading-relaxed text-slate-600">
+        {sobreData.hero?.desc}
+      </p>
+
+      <!-- Timeline -->
+      <div class="relative mx-auto mt-16 max-w-3xl">
+        <div class="absolute left-1/2 top-0 hidden h-full w-0.5 -translate-x-1/2 bg-ma-gold md:block" aria-hidden="true"></div>
+        <ul class="space-y-12">
+          {timeline.map((item: { year: string; title: string; text: string }, i: number) => (
+            <li class:list={['relative flex flex-col gap-4 md:flex-row', i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse']}>
+              <div class:list={['flex-1', i % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12']}>
+                <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-md">
+                  <span class="text-sm font-bold text-ma-gold">{item.year}</span>
+                  <h3 class="mt-1 font-[family-name:var(--walker-font-heading)] text-xl font-bold text-ma-forest">{item.title}</h3>
+                  <p class="mt-2 text-slate-600">{item.text}</p>
+                </div>
+              </div>
+              <div class="absolute left-1/2 top-6 hidden h-4 w-4 -translate-x-1/2 rounded-full border-4 border-white bg-ma-gold shadow md:block"></div>
+              <div class="hidden flex-1 md:block"></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Missão / Visão / Valores -->
+      <div class="mt-20 grid gap-8 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 p-8 text-center shadow-sm">
+          <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark">
+            <i class="fas fa-bullseye text-xl"></i>
+          </span>
+          <h3 class="font-[family-name:var(--walker-font-heading)] text-lg font-bold text-ma-forest">{sobreData.content?.missionTitle}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">{sobreData.content?.missionText}</p>
+        </div>
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 p-8 text-center shadow-sm">
+          <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark">
+            <i class="fas fa-eye text-xl"></i>
+          </span>
+          <h3 class="font-[family-name:var(--walker-font-heading)] text-lg font-bold text-ma-forest">{sobreData.content?.visionTitle}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">{sobreData.content?.visionText}</p>
+        </div>
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 p-8 text-center shadow-sm">
+          <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark">
+            <i class="fas fa-heart text-xl"></i>
+          </span>
+          <h3 class="font-[family-name:var(--walker-font-heading)] text-lg font-bold text-ma-forest">{sobreData.content?.valuesTitle}</h3>
+          <ul class="mt-3 space-y-2 text-left text-sm text-slate-600">
+            {(sobreData.content?.valuesList || []).map((v: string) => (
+              <li class="flex gap-2">
+                <i class="fas fa-check mt-0.5 text-ma-gold"></i>
+                <span>{v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Stats + texto -->
+      <div class="mt-20 grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h3 class="font-[family-name:var(--walker-font-heading)] text-2xl font-bold text-ma-forest">{sobreData.content?.teamTitle}</h3>
+          <p class="mt-4 leading-relaxed text-slate-600">{sobreData.content?.teamText}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {stats.map((s: { value: string; label: string }) => (
+            <div class="rounded-xl bg-ma-forest p-6 text-center text-white shadow-lg">
+              <p class="font-[family-name:var(--walker-font-heading)] text-3xl font-bold text-ma-gold-light">{s.value}</p>
+              <p class="mt-2 text-xs font-semibold leading-tight text-white/80">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-r from-ma-forest to-emerald-800 py-14 text-center text-white">
+    <div class="container-xl px-4">
+      <h2 class="font-[family-name:var(--walker-font-heading)] text-2xl font-bold md:text-3xl">Faça parte da nossa história</h2>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/produtos" class="inline-flex rounded-lg bg-ma-gold px-8 py-3 font-semibold text-ma-forest-dark hover:bg-ma-gold-light">Ver produtos</a>
+        <a href="/contato" class="inline-flex rounded-lg border-2 border-white px-8 py-3 font-semibold text-white hover:bg-white/10">Fale conosco</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

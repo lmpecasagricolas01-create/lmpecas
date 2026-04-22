@@ -1,0 +1,20 @@
+{
+  "seo": {
+    "title": "Contato",
+    "description": "Contato LM Peças Duartina — dúvidas sobre bicos pulverizadores, pontas e compatibilidade. WhatsApp, telefone e formulário.",
+    "image": ""
+  },
+  "hero": {
+    "title": "Entre em contato",
+    "subtitle": "Estamos prontos para atender você"
+  },
+  "cards": {
+    "napTitle": "Informações de contato",
+    "addressLabel": "Endereço",
+    "phoneLabel": "Telefone / WhatsApp",
+    "emailLabel": "E-mail",
+    "hoursLabel": "Horário",
+    "hoursValue": "Segunda a sexta: 8h às 18h · Sábado: 8h às 12h",
+    "formSubmitText": "Enviar mensagem"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "label": "Início", "href": "/", "showCategories": false },
+    { "label": "Produtos", "href": "/produtos", "showCategories": false },
+    { "label": "Sobre", "href": "/sobre", "showCategories": false },
+    { "label": "Contato", "href": "/contato", "showCategories": false }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+interface Item {
+  quote: string;
+  author: string;
+  city: string;
+}
+
+interface Props {
+  title: string;
+  items: Item[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="border-t border-slate-200 bg-white py-16 sm:py-20" aria-labelledby="test-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2
+      id="test-heading"
+      class="text-center text-lg font-semibold tracking-tight text-slate-700 sm:text-xl"
+    >
+      {title}
+    </h2>
+    <ul class="mt-10 grid gap-6 md:grid-cols-3">
+      {items.map((t) => (
+        <li class="rounded-xl border border-slate-100 bg-slate-50/80 px-5 py-6">
+          <p class="text-sm leading-relaxed text-slate-600">&ldquo;{t.quote}&rdquo;</p>
+          <p class="mt-4 text-xs text-slate-500">
+            <span class="font-medium text-slate-700">{t.author}</span>
+            {' · '}
+            {t.city}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

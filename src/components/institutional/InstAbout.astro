@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+  paragraphs: string[];
+  image: string;
+  stats: { value: string; label: string }[];
+}
+
+const { title, lead, paragraphs, image, stats } = Astro.props;
+---
+
+<section class="bg-white py-20 sm:py-24" id="sobre-empresa" aria-labelledby="about-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2
+      id="about-heading"
+      class="text-center text-2xl font-bold tracking-tight text-ma-forest sm:text-3xl"
+    >
+      {title}
+    </h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-sm text-slate-600 sm:text-base">
+      Tradição, técnica e proximidade com o produtor
+    </p>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div class="inst-prose order-2 lg:order-1">
+        <p class="text-lg font-medium leading-relaxed text-slate-800">{lead}</p>
+        {paragraphs.map((p) => (
+          <p class="mt-5 text-base text-slate-600">{p}</p>
+        ))}
+        <dl class="mt-10 grid gap-4 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div class="rounded-2xl border border-slate-200/80 bg-ma-cream/50 px-4 py-4 text-center">
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">{s.label}</dt>
+              <dd class="mt-1 text-lg font-bold text-ma-forest">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="order-1 overflow-hidden rounded-2xl shadow-lg ring-1 ring-slate-900/5 lg:order-2">
+        <img
+          src={image}
+          alt=""
+          class="aspect-[4/3] h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+          width="1000"
+          height="750"
+        />
+      </div>
+    </div>
+  </div>
+</section>

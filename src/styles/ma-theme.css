@@ -1,0 +1,144 @@
+/* Tema Mundo Afora — agro / bicos (escopo .ma-site) */
+.ma-site {
+  --ma-forest: #1a4d2e;
+  --ma-forest-dark: #0f2e1c;
+  --ma-gold: #d4a017;
+  --ma-gold-light: #e8c547;
+}
+
+.ma-site #preloader {
+  display: none !important;
+}
+
+.ma-site .header-default {
+  background: var(--ma-forest) !important;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+}
+
+.ma-site .header-default .navbar {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.ma-site .navbar-brand.ma-logo-badge,
+.ma-site .canvas-menu .logo.ma-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+
+.ma-site .navbar-brand img {
+  max-height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.ma-site .navbar .nav-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+}
+
+.ma-site .navbar .nav-link:hover {
+  color: var(--ma-gold-light) !important;
+}
+
+.ma-site .navbar .dropdown-toggle::after {
+  filter: brightness(10);
+}
+
+.ma-site .header-default .dropdown-menu {
+  border: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  border-radius: 0.5rem;
+}
+
+.ma-site .header-right .social-icons a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.ma-site .header-right .social-icons a:hover {
+  color: var(--ma-gold-light) !important;
+}
+
+.ma-site .header-right .search.icon-button,
+.ma-site .header-right .burger-menu {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.ma-site .instagram {
+  display: none !important;
+}
+
+.ma-site footer {
+  background: var(--ma-forest-dark) !important;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 3rem 0 1.5rem !important;
+}
+
+.ma-site footer .footer-inner {
+  border-top: none !important;
+}
+
+.ma-site footer .copyright {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ma-site footer a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ma-site footer a:hover {
+  color: var(--ma-gold-light);
+}
+
+.ma-site footer .social-icons a {
+  background: var(--ma-gold);
+  color: var(--ma-forest-dark) !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ma-site footer .social-icons a:hover {
+  background: var(--ma-gold-light);
+}
+
+.ma-site .page-header {
+  background: linear-gradient(135deg, var(--ma-forest) 0%, #2d6b45 45%, var(--ma-gold) 100%) !important;
+  padding: 4rem 0 3rem !important;
+}
+
+.ma-site .page-header h1 {
+  color: #fff !important;
+}
+
+.ma-site .page-header .breadcrumb {
+  background: transparent !important;
+}
+
+.ma-site .page-header .breadcrumb-item,
+.ma-site .page-header .breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.ma-site .page-header .breadcrumb-item.active {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.ma-site .main-content .post-title a,
+.ma-site .main-content .section-title {
+  color: var(--ma-forest) !important;
+}
+
+.ma-site .category-badge {
+  background: var(--ma-gold) !important;
+  color: var(--ma-forest-dark) !important;
+}

@@ -1,0 +1,76 @@
+---
+interface Props {
+  title: string;
+  body: string;
+  ctaLabel: string;
+  whatsappHref: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+}
+
+const { title, body, ctaLabel, whatsappHref, phone, email, address } = Astro.props;
+---
+
+<section class="bg-gradient-to-br from-ma-forest via-ma-forest-mid to-ma-forest-dark py-20 text-white sm:py-24" id="contato">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+        <p class="mt-4 max-w-lg text-base leading-relaxed text-white/85">{body}</p>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-ma-gold px-8 py-4 text-base font-semibold text-ma-forest-dark shadow-lg transition hover:bg-ma-gold-light sm:w-auto"
+        >
+          <i class="fab fa-whatsapp text-2xl" aria-hidden="true"></i>
+          {ctaLabel}
+        </a>
+      </div>
+      <div class="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-ma-gold-light">Canais</h3>
+        <ul class="mt-6 space-y-5 text-sm">
+          {phone && (
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-ma-gold-light" aria-hidden="true">
+                <i class="fab fa-whatsapp"></i>
+              </span>
+              <div>
+                <span class="block text-xs text-white/60">Telefone / WhatsApp</span>
+                <span class="font-medium">{phone}</span>
+              </div>
+            </li>
+          )}
+          {email && (
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-ma-gold-light" aria-hidden="true">
+                <i class="far fa-envelope"></i>
+              </span>
+              <div>
+                <span class="block text-xs text-white/60">E-mail</span>
+                <a href={`mailto:${email}`} class="font-medium underline-offset-2 hover:underline">
+                  {email}
+                </a>
+              </div>
+            </li>
+          )}
+          {address && (
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-ma-gold-light" aria-hidden="true">
+                <i class="fas fa-location-dot"></i>
+              </span>
+              <div>
+                <span class="block text-xs text-white/60">Endereço</span>
+                <span class="font-medium text-white/90">{address}</span>
+              </div>
+            </li>
+          )}
+        </ul>
+        <p class="mt-8 text-xs text-white/55">
+          Horário comercial: segunda a sexta, 8h–18h · sábado, 8h–12h
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

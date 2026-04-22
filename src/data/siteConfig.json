@@ -1,0 +1,34 @@
+{
+  "name": "LM Peças e Rolamentos Duartina",
+  "description": "Bicos pulverizadores, pontas e acessórios para pulverização agrícola. Especialistas em calibração, marcas de referência e estoque em Duartina-SP — lmpecaserolamentos.com.br",
+  "url": "https://lmpecaserolamentos.com.br",
+  "author": "LM Peças Duartina",
+  "language": "pt-BR",
+  "logo": "/logo-mundo-afora.png",
+  "theme": {
+    "primary": "#1a4d2e",
+    "accent": "#d4a017",
+    "font": "inter",
+    "dark": "#0f2e1c",
+    "variant": "agro"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/lmpecasduartina",
+    "twitter": "",
+    "facebook": "",
+    "pinterest": "",
+    "youtube": ""
+  },
+  "contact": {
+    "email": "contato@lmpecaserolamentos.com.br",
+    "phone": "(14) 99785-3093",
+    "address": "Av. Nove de Julho, 289 — Duartina – SP, CEP 17470-000",
+    "name": "LM Peças e Rolamentos Duartina"
+  },
+  "legal": {
+    "terms_last_updated": "24 de Março de 2026",
+    "privacy_last_updated": "24 de Março de 2026"
+  },
+  "phone": "+55 14 99785-3093",
+  "address": "Av. Nove de Julho, 289 — Duartina – SP, CEP 17470-000"
+}

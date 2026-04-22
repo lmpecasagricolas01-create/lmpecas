@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "title": "Sobre nós",
+    "description": "LM Peças Duartina — tradição em peças agrícolas com foco em bicos pulverizadores, pontas e pulverização de precisão.",
+    "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&auto=format&fit=crop&q=80"
+  },
+  "hero": {
+    "title": "Nossa história",
+    "subtitle": "LM PEÇAS E BICOS PULVERIZADORES",
+    "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&auto=format&fit=crop&q=80",
+    "desc": "Há mais de 20 anos a LM Peças Duartina atende o agronegócio na região. Hoje destacamos nosso trabalho com bicos pulverizadores, pontas e acessórios para barra — unindo estoque, marcas de confiança e suporte para uma aplicação eficiente e responsável."
+  },
+  "timeline": [
+    { "year": "2004", "title": "Fundação", "text": "Início das operações com peças agrícolas e atendimento próximo ao produtor." },
+    { "year": "2012", "title": "Expansão", "text": "Ampliação do catálogo e fortalecimento da linha de pulverização e bicos." },
+    { "year": "2026", "title": "Hoje", "text": "Referência regional em bicos pulverizadores e soluções para quem busca precisão na aplicação." }
+  ],
+  "content": {
+    "missionTitle": "Missão",
+    "missionText": "Oferecer bicos pulverizadores e componentes de qualidade, com orientação técnica que ajuda o produtor a calibrar melhor e reduzir desperdício.",
+    "visionTitle": "Visão",
+    "visionText": "Ser o primeiro nome que o produtor lembra quando precisa de pontas, bicos e acessórios para pulverização no centro-oeste paulista.",
+    "valuesTitle": "Valores",
+    "valuesList": ["Qualidade nas marcas que representamos", "Honestidade na recomendação técnica", "Agilidade no pedido e na entrega", "Respeito ao meio ambiente na aplicação"],
+    "teamTitle": "Nossa equipe",
+    "teamText": "Profissionais com experiência em pulverização agrícola — da escolha do bico à manutenção da barra."
+  },
+  "stats": [
+    { "value": "20+", "label": "ANOS NO AGRONEGÓCIO" },
+    { "value": "1000+", "label": "CLIENTES ATENDIDOS" },
+    { "value": "5000+", "label": "ITENS EM ESTOQUE" },
+    { "value": "50+", "label": "MARCAS PARCEIRAS" }
+  ]
+}

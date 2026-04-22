@@ -1,0 +1,92 @@
+---
+interface Props {
+  siteName: string;
+  siteDescription: string;
+  logo?: string;
+  menuItems: { label: string; href: string }[];
+  contact?: {
+    email?: string;
+    phone?: string;
+    address?: string;
+    name?: string;
+  };
+  social?: Record<string, string | undefined>;
+}
+
+const { siteName, siteDescription, logo, menuItems, contact, social } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ma-forest-dark text-white/90">
+  <div class="container-xl py-12">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <a href="/" class="mb-4 inline-block">
+          {logo ? (
+            <img src={logo} alt={siteName} class="h-14 w-auto rounded-xl bg-white/95 p-2 object-contain shadow-sm" />
+          ) : (
+            <span class="font-bold text-xl tracking-tight text-white">{siteName}</span>
+          )}
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-white/75">{siteDescription}</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {social?.instagram && (
+            <a href={social.instagram} target="_blank" rel="noopener" class="flex h-9 w-9 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark transition hover:bg-ma-gold-light" aria-label="Instagram">
+              <i class="fab fa-instagram text-sm"></i>
+            </a>
+          )}
+          {social?.facebook && (
+            <a href={social.facebook} target="_blank" rel="noopener" class="flex h-9 w-9 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark transition hover:bg-ma-gold-light" aria-label="Facebook">
+              <i class="fab fa-facebook-f text-sm"></i>
+            </a>
+          )}
+          {social?.youtube && (
+            <a href={social.youtube} target="_blank" rel="noopener" class="flex h-9 w-9 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark transition hover:bg-ma-gold-light" aria-label="YouTube">
+              <i class="fab fa-youtube text-sm"></i>
+            </a>
+          )}
+        </div>
+      </div>
+      <div>
+        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-ma-gold-light">Navegação</h3>
+        <ul class="space-y-2 text-sm">
+          {menuItems.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/80 transition hover:text-white">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-ma-gold-light">Contato</h3>
+        <ul class="space-y-3 text-sm text-white/80">
+          {contact?.phone && (
+            <li class="flex gap-2">
+              <i class="fab fa-whatsapp mt-0.5 text-ma-gold"></i>
+              <span>{contact.phone}</span>
+            </li>
+          )}
+          {contact?.email && (
+            <li class="flex gap-2">
+              <i class="far fa-envelope mt-0.5 text-ma-gold"></i>
+              <a href={`mailto:${contact.email}`} class="hover:text-white">{contact.email}</a>
+            </li>
+          )}
+          {contact?.address && (
+            <li class="flex gap-2">
+              <i class="fas fa-map-marker-alt mt-0.5 text-ma-gold"></i>
+              <span>{contact.address}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/55 md:flex-row">
+      <span>© {year} {siteName}. Todos os direitos reservados.</span>
+      <a href="#top" id="return-to-top" class="inline-flex items-center gap-2 text-ma-gold-light hover:text-white">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ma-gold text-ma-forest-dark"><i class="fas fa-arrow-up text-xs"></i></span>
+        Voltar ao topo
+      </a>
+    </div>
+  </div>
+</footer>

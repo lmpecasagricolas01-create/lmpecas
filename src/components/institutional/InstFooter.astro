@@ -1,0 +1,110 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  siteName: string;
+  description: string;
+  logo?: string;
+  navItems: NavItem[];
+  phone?: string;
+  email?: string;
+  address?: string;
+  regionTitle: string;
+  regionText: string;
+  socialInstagram?: string;
+}
+
+const {
+  siteName,
+  description,
+  logo,
+  navItems,
+  phone,
+  email,
+  address,
+  regionTitle,
+  regionText,
+  socialInstagram,
+} = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-ma-forest-dark text-white/85">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <a href="/" class="inline-flex items-center rounded-xl bg-white/95 p-2 ring-1 ring-white/10">
+          {logo ? (
+            <img src={logo} alt={siteName} class="h-10 w-auto object-contain" width="160" height="48" />
+          ) : (
+            <span class="px-2 font-bold text-ma-forest">{siteName}</span>
+          )}
+        </a>
+        <p class="mt-4 text-sm leading-relaxed text-white/70">{description}</p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-ma-gold-light">Menu</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/80 transition hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-ma-gold-light">Contato</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          {phone && (
+            <li class="flex gap-2">
+              <i class="fab fa-whatsapp mt-0.5 text-ma-gold" aria-hidden="true"></i>
+              <span>{phone}</span>
+            </li>
+          )}
+          {email && (
+            <li class="flex gap-2">
+              <i class="far fa-envelope mt-0.5 text-ma-gold" aria-hidden="true"></i>
+              <a href={`mailto:${email}`} class="hover:text-white">{email}</a>
+            </li>
+          )}
+          {address && (
+            <li class="flex gap-2">
+              <i class="fas fa-location-dot mt-0.5 text-ma-gold" aria-hidden="true"></i>
+              <span>{address}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-ma-gold-light">{regionTitle}</h3>
+        <p class="mt-4 text-sm leading-relaxed text-white/70">{regionText}</p>
+        {socialInstagram && (
+          <a
+            href={socialInstagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-2 text-sm text-ma-gold-light hover:text-white"
+          >
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+            Instagram
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/45 sm:flex-row">
+      <p>© {year} {siteName}. Todos os direitos reservados.</p>
+      <a href="#top" class="text-ma-gold-light transition hover:text-white">
+        Voltar ao topo
+      </a>
+    </div>
+  </div>
+</footer>

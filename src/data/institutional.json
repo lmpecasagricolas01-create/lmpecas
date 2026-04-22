@@ -1,0 +1,181 @@
+{
+  "hero": {
+    "headline": "Especialistas em bicos pulverizadores de alta precisão",
+    "subheadline": "Soluções para aplicação eficiente e redução de desperdício no campo — com base nas famílias de produtos mais usadas no mercado brasileiro.",
+    "image": "/hero-maquinario-agricola.png",
+    "imageHint": "Pulverização agrícola",
+    "primaryCta": { "label": "Ver produtos", "href": "/produtos" },
+    "secondaryCta": { "label": "Falar com especialista", "href": "/contato" }
+  },
+  "about": {
+    "title": "Sobre a empresa",
+    "lead": "A LM Peças e Rolamentos Duartina atua há mais de duas décadas no suporte ao agronegócio, com foco em pulverização e em bicos pulverizadores alinhados às linhas que o produtor encontra em catálogos técnicos — cone, leque, nebulização, filtros e acessórios de barra.",
+    "paragraphs": [
+      "Nossa atuação concentra-se na região de Duartina-SP e entorno, com atendimento presencial e canais diretos para tirar dúvidas sobre calibração, equivalência entre referências, ângulo ISO ou BR e manutenção da ponta.",
+      "Trabalhamos com marcas reconhecidas e transparência na orientação: o objetivo é que cada produtor escolha a gota certa para cada aplicação, com menos retrabalho e respeito ao meio ambiente."
+    ],
+    "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=80&auto=format&fit=crop",
+    "stats": [
+      { "value": "20+", "label": "anos de mercado" },
+      { "value": "Pulverização", "label": "especialização técnica" },
+      { "value": "SP", "label": "região atendida" }
+    ]
+  },
+  "differentials": {
+    "title": "Por que escolher a LM Peças?",
+    "subtitle": "Compromisso com quem produz no campo",
+    "items": [
+      { "icon": "spray-can", "title": "Especialização em pulverização", "text": "Orientação sobre bicos, vazão, ângulo de jato e padrão de aplicação (área total, faixa, costal) conforme a cultura e o produto." },
+      { "icon": "gears", "title": "Compatibilidade e equivalência", "text": "Apoio para cruzar referências entre famílias de bicos e barras mais comuns no mercado." },
+      { "icon": "headset", "title": "Suporte técnico acessível", "text": "Equipe preparada para esclarecer dúvidas antes e depois da compra." },
+      { "icon": "shield-halved", "title": "Qualidade e durabilidade", "text": "Seleção de fornecedores e produtos com histórico comprovado em condições reais de campo." },
+      { "icon": "handshake", "title": "Atendimento direto", "text": "Canais claros — WhatsApp, telefone e visita — sem burocracia desnecessária." },
+      { "icon": "truck", "title": "Agilidade na reposição", "text": "Estoque voltado às necessidades frequentes do produtor regional." }
+    ]
+  },
+  "products": {
+    "title": "Linhas de produtos",
+    "subtitle": "Organização semelhante à de catálogos técnicos do setor — consulte disponibilidade e referência na loja",
+    "items": [
+      {
+        "category": "Bicos cone",
+        "title": "AFST ISO 110",
+        "description": "Bico cone com ângulo de 110°, indicado para aplicações que pedem boa cobertura.",
+        "image": "/products/catalog/bico-afst-110-03.png",
+        "imageAlt": "Bico AFST ISO 110 na cor azul",
+        "href": "/produtos#afst-iso-110"
+      },
+      {
+        "category": "Bicos cone",
+        "title": "AHCV BR 80",
+        "description": "Linha de cone vazio com padrão BR e ângulo de 80°.",
+        "image": "/products/catalog/bico-ahcv-80-br.png",
+        "imageAlt": "Bico AHCV BR 80 na cor azul",
+        "href": "/produtos#ahcv-br-80"
+      },
+      {
+        "category": "Bicos cone",
+        "title": "AHCV ISO 80 (vermelho)",
+        "description": "Bico cone vazio ISO 80°, opção em corpo vermelho.",
+        "image": "/products/catalog/bico-ahcv-80-iso-vermelho.png",
+        "imageAlt": "Bico AHCV ISO 80 na cor vermelha",
+        "href": "/produtos#ahcv-iso-80-vermelho"
+      },
+      {
+        "category": "Bicos cone",
+        "title": "Cone vazio laranja 80°",
+        "description": "Bico cone vazio com ângulo de 80°, corpo laranja.",
+        "image": "/products/catalog/cone-vazio-laranja-80.png",
+        "imageAlt": "Bico cone vazio laranja 80 graus",
+        "href": "/produtos#cone-vazio-laranja-80"
+      },
+      {
+        "category": "Bicos especiais",
+        "title": "AFST 110-0.2 amarelo",
+        "description": "Bico com saída especial para aplicações específicas e ajuste fino de vazão.",
+        "image": "/products/catalog/afst-110-02-amarelo.png",
+        "imageAlt": "Bico AFST amarelo",
+        "href": "/produtos#afst-110-02-amarelo"
+      },
+      {
+        "category": "Bicos especiais",
+        "title": "AHCV 80 preto",
+        "description": "Bico da linha AHCV 80 em versão preta, para compor conjuntos de aplicação específicos.",
+        "image": "/products/catalog/afst-110-amarelo.png",
+        "imageAlt": "Bico preto modelo AHCV 80",
+        "href": "/produtos#ahcv-80-preto"
+      },
+      {
+        "category": "Filtros e peneiras",
+        "title": "Filtro AFC 26BNAFC malha 50",
+        "description": "Filtro para proteção do sistema e retenção de impurezas na pulverização.",
+        "image": "/products/catalog/filtro-afc-26bnafc-malha50.png",
+        "imageAlt": "Filtro de bico malha 50",
+        "href": "/produtos#filtro-afc-26bnafc-malha50"
+      },
+      {
+        "category": "Filtros e peneiras",
+        "title": "Filtro cônico malha 50",
+        "description": "Peneira cônica para pulverizadores, compatível com uso agrícola.",
+        "image": "/products/catalog/filtro-conico-malha50.png",
+        "imageAlt": "Filtro peneira cônica malha 50",
+        "href": "/produtos#filtro-conico-malha50"
+      },
+      {
+        "category": "Filtros e peneiras",
+        "title": "Filtro cônico malha 50 (pulverização)",
+        "description": "Opção de filtro cônico para linha de pulverização em barra.",
+        "image": "/products/catalog/filtro-conico-malha50-pulveriz.png",
+        "imageAlt": "Filtro cônico azul para pulverização",
+        "href": "/produtos#filtro-conico-malha50-pulverizacao"
+      },
+      {
+        "category": "Filtros e peneiras",
+        "title": "Filtro cônico malha 50 (Jacto/Guarany)",
+        "description": "Versão cônica de malha 50 para linhas compatíveis com pulverizadores Jacto e Guarany.",
+        "image": "/products/catalog/filtro-conico-malha50-jacto-guarany.png",
+        "imageAlt": "Filtro cônico malha 50 para Jacto e Guarany",
+        "href": "/produtos#filtro-conico-malha50-jacto-guarany"
+      },
+      {
+        "category": "Ponta de barra",
+        "title": "Ponta de barra 130° com adaptador (amarelo)",
+        "description": "Kit completo para aplicação em barra com identificação por cor amarela.",
+        "image": "/products/catalog/ponta-barra-130-amarelo-kit.png",
+        "imageAlt": "Ponta de barra 130 com adaptador amarelo",
+        "href": "/produtos#ponta-barra-130-amarelo"
+      },
+      {
+        "category": "Ponta de barra",
+        "title": "Ponta de barra 130° com adaptador (azul)",
+        "description": "Kit completo para aplicação em barra com identificação por cor azul.",
+        "image": "/products/catalog/ponta-barra-130-azul-kit.png",
+        "imageAlt": "Ponta de barra 130 com adaptador azul",
+        "href": "/produtos#ponta-barra-130-azul"
+      },
+      {
+        "category": "Acessórios",
+        "title": "ST VALV JP40/75/100",
+        "description": "Conjunto de válvula/acessório para sistema de pulverização.",
+        "image": "/products/catalog/st-valv-jp40-75-100.png",
+        "imageAlt": "Válvula de pulverização ST VALV JP40 75 100",
+        "href": "/produtos#st-valv-jp40-75-100"
+      }
+    ]
+  },
+  "education": {
+    "title": "Entenda qual bico usar",
+    "subtitle": "Resumo didático — para tabelas completas de gota, pressão e equivalência, fale com nossa equipe",
+    "blocks": [
+      {
+        "title": "Tipos de bico no mercado",
+        "body": "Em linhas gerais, os fabricantes classificam em cone (vazio ou cheio), leque (simples, duplo ou defletor), nebulização, jato sólido e variações para fertilizantes ou uso industrial. Cada família muda o padrão de gota e a deriva potencial."
+      },
+      {
+        "title": "Cultura e modo de aplicação",
+        "body": "A escolha depende da cultura (baixa, pomar, vinhedo), do tipo de pulverização (área total, faixa, costal) e do defensivo ou fertilizante. O mesmo produto pode exigir ajustes diferentes de ponta e pressão ao longo da safra."
+      },
+      {
+        "title": "Pressão, gota e desgaste",
+        "body": "Tamanho de gota, ângulo ISO ou regional e pressão recomendada costumam vir em catálogos técnicos. Pontas desgastadas alteram a vazão e a distribuição — revisão periódica evita fitotoxicidade e desperdício."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Relatos de quem nos procura",
+    "items": [
+      { "quote": "Sempre que preciso trocar pontas ou revisar a barra, a orientação é objetiva.", "author": "J. Silva", "city": "Duartina/SP" },
+      { "quote": "Bom estoque e prazo de resposta rápido para a safra.", "author": "M. Santos", "city": "Avaí/SP" },
+      { "quote": "Indicaram o conjunto adequado para o herbicida que uso na propriedade.", "author": "C. Oliveira", "city": "Bauru/SP" }
+    ]
+  },
+  "contactBand": {
+    "title": "Fale com um especialista",
+    "body": "WhatsApp, telefone ou e-mail — tire dúvidas sobre compatibilidade, disponibilidade, equivalência entre referências e suporte técnico.",
+    "cta": "Falar com especialista"
+  },
+  "footer": {
+    "regionTitle": "Região atendida",
+    "regionText": "Duartina-SP e cidades vizinhas; demais localidades mediante combinação."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "hero": {
+    "title": "Bicos pulverizadores e pontas para uma aplicação precisa",
+    "subtitle": "Especialistas em bicos pulverizadores, compatibilidade com as principais barras e suporte técnico. Mais de 20 anos atendendo o produtor em Duartina-SP e região.",
+    "primaryCta": { "label": "Ver bicos e linhas", "href": "/produtos" },
+    "secondaryCta": { "label": "Fale com especialista", "href": "/contato" },
+    "image": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1920&q=80&auto=format&fit=crop"
+  },
+  "about": {
+    "title": "LM Peças — foco em pulverização",
+    "body": "A LM Peças Duartina reforçou sua atuação em bicos pulverizadores e componentes para aplicação de defensivos: estoque com marcas reconhecidas, orientação sobre volumetria, tamanho de gota e sobreposição de faixas — para você aplicar melhor e com menos desperdício.",
+    "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80&auto=format&fit=crop",
+    "values": [
+      { "icon": "star", "title": "Missão", "text": "Fornecer bicos pulverizadores e acessórios de alta qualidade, com orientação técnica que traduz em resultado na lavoura." },
+      { "icon": "heart", "title": "Valores", "text": "Transparência no atendimento, agilidade na reposição e parceria com quem planta." },
+      { "icon": "award", "title": "Diferenciais", "text": "Experiência em pulverização, estoque diversificado e compatibilidade entre marcas de pontas e suportes." }
+    ]
+  },
+  "products": {
+    "title": "Bicos pulverizadores e linhas",
+    "subtitle": "Soluções para herbicidas, inseticidas, fungicidas e fertilizantes — do cone ao leque",
+    "items": [
+      {
+        "title": "Bicos cone (padrão ISO)",
+        "description": "Linha ampla para aplicações gerais — ótimo custo-benefício, fácil identificação por cor e vazão.",
+        "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc3?w=600&q=80&auto=format&fit=crop",
+        "href": "/produtos#bicos-cone"
+      },
+      {
+        "title": "Bicos leque (flat fan)",
+        "description": "Cobertura uniforme na barra, ideais para herbicidas e fungicidas com regulagem de ângulo e jato.",
+        "image": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80&auto=format&fit=crop",
+        "href": "/produtos#bicos-leque"
+      },
+      {
+        "title": "Pontas especiais e jatos",
+        "description": "Incluindo turbo, cerâmica e baixo volume — para quem precisa de performance e durabilidade no campo.",
+        "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80&auto=format&fit=crop",
+        "href": "/produtos#pontas-jatos"
+      },
+      {
+        "title": "Anti-gota, filtros e suportes",
+        "description": "Proteção do bico pulverizador, menor deriva e montagem segura na barra de pulverização.",
+        "image": "https://images.unsplash.com/photo-1574943320869-65aadea082b7?w=600&q=80&auto=format&fit=crop",
+        "href": "/produtos#acessorios-barra"
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Quem usa nossos bicos pulverizadores",
+    "items": [
+      { "quote": "Melhoramos a uniformidade da faixa só ajustando o conjunto de bicos e a pressão. Atendimento que entende de pulverizador.", "author": "João Silva", "place": "Produtor rural — Duartina/SP" },
+      { "quote": "Estoque de pontas e entrega rápida quando precisei trocar a barra inteira na safra.", "author": "Maria Santos", "place": "Fazenda Santa Clara — Avaí/SP" },
+      { "quote": "Indicaram o bico certo para o herbicida que uso. Menos retrabalho e economia de produto.", "author": "Carlos Oliveira", "place": "Agropecuária Oliveira — Bauru/SP" }
+    ]
+  },
+  "contactTeaser": {
+    "title": "Tire dúvidas sobre bicos pulverizadores",
+    "body": "WhatsApp com a equipe — calibração, compatibilidade com seu pulverizador e prazos de entrega.",
+    "whatsappLabel": "Chamar no WhatsApp",
+    "formLink": "/contato"
+  }
+}

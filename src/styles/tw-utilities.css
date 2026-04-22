@@ -1,0 +1,2 @@
+/* Tailwind utilities only — evita reset do Bootstrap no tema legado */
+@tailwind utilities;
